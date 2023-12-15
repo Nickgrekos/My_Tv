@@ -1,0 +1,6 @@
+title: mandalorean
+Is not pg rated
+categorys:
+   [sci-fi, comedy]
+staring:
+   [adrew tate, piedro paskal]
