@@ -9,13 +9,13 @@ public abstract class Content {
     String description;
     boolean isPgRated;
     ArrayList<String> category;
-    ArrayList<String> stars;
+    Integer stars;
 
     public Content(String title,
                    String description,
                    boolean isPgRated,
                    ArrayList<String> category,
-                   ArrayList<String> stars)
+                   Integer stars)
     {
         this.title = title;
         this.category = category;
@@ -71,10 +71,10 @@ public abstract class Content {
     }
 
     //setter kai getter gia stars
-    public ArrayList<String> getStars(){
+    public Integer getStars(){
         return stars;
     }
-    public void setStars(ArrayList<String> stars){
+    public void setStars(Integer stars){
         this.stars = stars;
     }
 }
