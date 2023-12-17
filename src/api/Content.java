@@ -24,7 +24,7 @@ public abstract class Content {
         this.isPgRated = isPgRated;
         this.stars = stars;
     }
-
+    //methodos apothikeusis se file prepei na kaleite apo to constractor tis tainias/siras sto telos
     public void save(){
         try {
             BufferedWriter save = new BufferedWriter(new FileWriter(title + this.getClass().toString().replace("class api","") + ".txt"));
