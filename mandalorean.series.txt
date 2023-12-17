@@ -4,3 +4,15 @@ categorys:
    [sci-fi, comedy]
 staring:
    [adrew tate, piedro paskal]
+season No1
+   release year: 2022
+   episodes:
+      1o duration: 45minutes
+      2o duration: 46minutes
+
+season No2
+   release year: 2022
+   episodes:
+      1o duration: 45minutes
+      2o duration: 46minutes
+

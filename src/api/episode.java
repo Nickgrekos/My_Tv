@@ -16,6 +16,6 @@ public class episode {
 
     @Override
     public String toString() {
-        return duration + "minutes";
+        return duration + "minutes\n";
     }
 }

@@ -11,20 +11,25 @@ public class series extends Content{
     public series(String title,  String description, boolean isPgRated, ArrayList<String> category, ArrayList<String> stars, ArrayList<season> seasons) {
         super(title, description,  isPgRated,  category, stars);
         this.seasons = seasons;
+        this.save();
     }
 
 
     //σωμα της toString (abstract class της Content), θα χρησιμοποιηθει απο την μεθοδο της προβολης
     @Override
     public String toStirng() {
-        String data = "title: " + title + "\n";
+        StringBuilder data = new StringBuilder("title: " + title + "\n");
         if (isPgRated)
-            data = data + "Is pg rated";
+            data.append("Is pg rated\n");
         else
-            data = data + "Is not pg rated\n";
-        data += "categorys:\n   " + category + "\n";
-        data += "staring:\n   " + stars + "\n";
-        //data += seasons;
-        return data;
+            data.append("Is not pg rated\n");
+        data.append("categorys:\n   ").append(category).append("\n");
+        data.append("staring:\n   ").append(stars).append("\n");
+        if (seasons != null){
+            for (season s : seasons){
+                data.append(s.toString() + "\n");
+            }
+        }
+        return data.toString();
     }
 }

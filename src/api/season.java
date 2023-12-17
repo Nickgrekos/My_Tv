@@ -16,9 +16,12 @@ public class season {
 
     @Override
     public String toString() {
-        StringBuilder data = new StringBuilder("season No" + seasonNumber + "\nrelease year: " + releaseYear + "\nepisodes:");
+        StringBuilder data = new StringBuilder("season No" + seasonNumber + "\n   release year: " + releaseYear + "\n   episodes:\n");
+        int i = 1;
         for (episode p: episodes){
+            data.append("      " + i + "o duration: ");
             data.append(p.toString());
+            i++;
         }
         return data.toString();
     }

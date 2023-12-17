@@ -4,29 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mandalorean.series.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/out/production/MyTV/Main.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/out/production/MyTV/api/admin.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/out/production/MyTV/api/episode.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/out/production/MyTV/api/season.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/out/production/MyTV/api/series.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/out/production/MyTV/api/user.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/out/production/MyTV/gui/TESTGUI.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/Content.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/admin.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/episode.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/movie.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/season.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/series.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/user.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="1st commits">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mandalorean.series.txt" beforeDir="false" afterPath="$PROJECT_DIR$/mandalorean.series.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/Main.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/episode.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/episode.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/season.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/season.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/series.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/series.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/TODELETE.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Content.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Content.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/episode.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/episode.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/season.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/season.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/series.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/series.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -118,10 +108,20 @@
       <option name="presentableId" value="Default" />
       <updated>1698704670560</updated>
     </task>
+    <task id="LOCAL-00001" summary="1st commit">
+      <option name="closed" value="true" />
+      <created>1702671133299</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1702671133299</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="add deadline" />
-    <option name="LAST_COMMIT_MESSAGE" value="" />
+    <MESSAGE value="1st commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="1st commit" />
   </component>
 </project>

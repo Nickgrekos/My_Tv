@@ -3,6 +3,7 @@ import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+
 //αφθερετη κλαση περιεχομενου
 public abstract class Content {
     String title;
@@ -22,7 +23,9 @@ public abstract class Content {
         this.description = description;
         this.isPgRated = isPgRated;
         this.stars = stars;
+    }
 
+    public void save(){
         try {
             BufferedWriter save = new BufferedWriter(new FileWriter(title + this.getClass().toString().replace("class api","") + ".txt"));
             save.write(this.toStirng());
