@@ -2,26 +2,30 @@ package api;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.ArrayList;
-//αφθερετη κλαση περιεχομενου
-public abstract class Content {
+//αυθαιρετη κλαση περιεχομενου
+public abstract class Content implements Serializable {
     String title;
     String description;
     boolean isPgRated;
     ArrayList<String> category;
-    Integer stars;
+    ArrayList<String> stars;
+    Integer rating;
 
     public Content(String title,
                    String description,
                    boolean isPgRated,
                    ArrayList<String> category,
-                   Integer stars)
+                   ArrayList<String> stars,
+                   Integer rating)
     {
         this.title = title;
         this.category = category;
         this.description = description;
         this.isPgRated = isPgRated;
         this.stars = stars;
+        this.rating = rating;
 
         try {
             BufferedWriter save = new BufferedWriter(new FileWriter(title + this.getClass().toString().replace("class api","") + ".txt"));
@@ -71,10 +75,18 @@ public abstract class Content {
     }
 
     //setter kai getter gia stars
-    public Integer getStars(){
+    public ArrayList<String> getStars(){
         return stars;
     }
-    public void setStars(Integer stars){
+    public void setStars(ArrayList<String> stars){
         this.stars = stars;
+    }
+
+    public void setRating(Integer rating){
+        this.rating = rating;
+    }
+
+    public Integer getRating(){
+        return rating;
     }
 }

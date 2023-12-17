@@ -70,12 +70,7 @@ public class RegistrationPage extends JFrame {
         else if (User.userExists(username))
             JOptionPane.showMessageDialog(this, "Username already exists", "Error", JOptionPane.ERROR_MESSAGE);
         else
-            FileManager.saveToFile(new User(username,password,firstName,lastName), "Users");
-
-
-
+            FileManager.saveToFile(new User(username,password,firstName,lastName), "Users.txt");
     }
-
-
 }
 

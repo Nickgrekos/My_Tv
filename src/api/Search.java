@@ -20,15 +20,10 @@ public class Search {
             mediaList.addAll(FileManager.readFromFile("Series.txt")); // searching both
         }
 
-        for (Content media : mediaList) {
-            if (title == null) { //empty title field
-                if ((category == null || media.getCategory().contains(category)) && (isPgRated == null || media.getIsPgRated()) && (minRating == null || media.getStars() >= minRating))
+        for (Content media : mediaList)
+            if ((title == null || Objects.equals(media.getTitle(), title)) && (category == null || media.getCategory().contains(category)) && (isPgRated == null || media.getIsPgRated()) && (minRating == null || media.getRating() >= minRating))
                     results.add(media);
-            } else if (title.equals(media.getTitle())) {
-                results.add(media);
-                return results;
-            }
-        }
         return results;
+
     }
 }

@@ -1,40 +1,37 @@
 package api;
-import java.awt.*;
 import java.io.*;
 import java.util.ArrayList;
 
 public class FileManager {
     public static <T> void saveToFile(T object, String filename) {
+        ArrayList<T> fileContent= FileManager.readFromFile(filename);
+        fileContent.add(object);
+
         try {
-            //Saving object in file
             FileOutputStream file = new FileOutputStream(filename);
             ObjectOutputStream out = new ObjectOutputStream(file);
 
             // serialization of object
-            out.writeObject(object);
+            out.writeObject(fileContent);
             out.close();
             file.close();
-        } catch(IOException ex) {
-            System.out.println("IOException is caught");
+        } catch(IOException e) {
+            e.printStackTrace();
         }
     }
 
     public static <T> ArrayList<T> readFromFile(String filename) {
-        ArrayList<T> fileContentList = new ArrayList<>(); // all file objects
-        T object; //generic type
+        ArrayList<T> fileContentList = new ArrayList<>();
 
         try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filename))) {
-            while (true) {
-                try {
-                    object = (T) in.readObject();
-                    fileContentList.add(object);
-                } catch (EOFException e) {
-                    break; // End of file
-                }
-            }
+            // Reading the ArrayList from the file
+            fileContentList = (ArrayList<T>) in.readObject();
+        } catch (EOFException e) {
+            // End of file
         } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
+            return fileContentList; // returning empty ArrayList
+            //e.printStackTrace();
         }
-        return fileContentList;
+        return fileContentList; // all file objects
     }
 }
