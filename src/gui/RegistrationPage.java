@@ -18,14 +18,14 @@ public class RegistrationPage extends JFrame {
         setSize(200, 200);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        initComponents();
-        addComponents();
+        initFields();
+        addFields();
 
         setLocationRelativeTo(null); // Center the frame
         setVisible(true);
     }
 
-    private void initComponents() {
+    private void initFields() {
         usernameField = new JTextField(20);
         passwordField = new JPasswordField(20);
         registerButton = new JButton("Create Account");
@@ -38,7 +38,7 @@ public class RegistrationPage extends JFrame {
         });
     }
 
-    private void addComponents() {
+    private void addFields() {
         setLayout(new GridLayout(3, 2));
 
         add(new JLabel("First Name:"));

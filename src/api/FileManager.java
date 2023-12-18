@@ -3,34 +3,29 @@ import java.io.*;
 import java.util.ArrayList;
 
 public class FileManager {
+    // serialization of object
     public static <T> void saveToFile(T object, String filename) {
-        ArrayList<T> fileContent= FileManager.readFromFile(filename);
+        ArrayList<T> fileContent= FileManager.readFromFile(filename); // previous file content
         fileContent.add(object);
 
-        try {
-            FileOutputStream file = new FileOutputStream(filename);
-            ObjectOutputStream out = new ObjectOutputStream(file);
-
-            // serialization of object
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filename))){
             out.writeObject(fileContent);
-            out.close();
-            file.close();
         } catch(IOException e) {
             e.printStackTrace();
         }
     }
 
+    // deserialization of file
     public static <T> ArrayList<T> readFromFile(String filename) {
         ArrayList<T> fileContentList = new ArrayList<>();
 
         try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filename))) {
             // Reading the ArrayList from the file
             fileContentList = (ArrayList<T>) in.readObject();
-        } catch (EOFException e) {
-            // End of file
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (FileNotFoundException e) {
             return fileContentList; // returning empty ArrayList
-            //e.printStackTrace();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
         }
         return fileContentList; // all file objects
     }
