@@ -16,12 +16,5 @@ public class User extends Accounts {
         this.lastName = lastName;
     }
 
-    public static boolean userExists(String username) {
-        ArrayList<User> userList = FileManager.readFromFile("Users.txt");
 
-        for (User users : userList)
-            if (Objects.equals(users.getUsername(), username))
-                return true;
-        return false;
-    }
 }

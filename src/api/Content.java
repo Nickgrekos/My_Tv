@@ -6,38 +6,19 @@ import java.io.Serializable;
 import java.util.ArrayList;
 //αυθαιρετη κλαση περιεχομενου
 public abstract class Content implements Serializable {
-    String title;
-    String description;
-    boolean isPgRated;
-    ArrayList<String> category;
-    ArrayList<String> stars;
-    Integer rating;
+    private String title, description;
+    private boolean isPgRated;
+    private ArrayList<String> category, stars;
+    private int rating;
 
-    public Content(String title,
-                   String description,
-                   boolean isPgRated,
-                   ArrayList<String> category,
-                   ArrayList<String> stars,
-                   Integer rating)
-    {
+    public Content(String title, String description, boolean isPgRated, ArrayList<String> category, ArrayList<String> stars, Integer rating) {
         this.title = title;
         this.category = category;
         this.description = description;
         this.isPgRated = isPgRated;
         this.stars = stars;
         this.rating = rating;
-
-        try {
-            BufferedWriter save = new BufferedWriter(new FileWriter(title + this.getClass().toString().replace("class api","") + ".txt"));
-            save.write(this.toStirng());
-            save.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
-
-    abstract String toStirng();
-
 
     //setter kai getter gia title
     public String getTitle() {
@@ -82,6 +63,7 @@ public abstract class Content implements Serializable {
         this.stars = stars;
     }
 
+    //setter-getter for rating
     public void setRating(Integer rating){
         this.rating = rating;
     }

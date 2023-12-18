@@ -1,4 +1,5 @@
 package gui;
+import api.Data;
 import api.FileManager;
 import api.User;
 
@@ -12,6 +13,7 @@ public class RegistrationPage extends JFrame {
     private JTextField firstNameField, lastNameField, usernameField;
     private JPasswordField passwordField;
     private JButton registerButton;
+    private Data data;
 
     public RegistrationPage() {
         setTitle("Sign Up");
@@ -67,10 +69,10 @@ public class RegistrationPage extends JFrame {
             JOptionPane.showMessageDialog(this, "Please fill in all fields", "Error", JOptionPane.ERROR_MESSAGE);
         else if (username.contains("admin"))
             JOptionPane.showMessageDialog(this, "Sign Up is not available for Adminstrators", "Error", JOptionPane.ERROR_MESSAGE);
-        else if (User.userExists(username))
+        else if (data.userExists(username))
             JOptionPane.showMessageDialog(this, "Username already exists", "Error", JOptionPane.ERROR_MESSAGE);
         else
-            FileManager.saveToFile(new User(username,password,firstName,lastName), "Users.txt");
+            data.userAdd(new User(username,password,firstName,lastName));
     }
 }
 
