@@ -25,7 +25,7 @@ public class Main {
         episodes.add(ep2);
 
         season s1 = new season(1, 2022, episodes);
-        season s2 = new season(1, 2022, episodes);
+        season s2 = new season(2, 2022, episodes);
         ArrayList<season> seasonList = new ArrayList<>();
         seasonList.add(s1);
         seasonList.add(s2);
@@ -38,8 +38,6 @@ public class Main {
         stars.add("adrew tate");
         stars.add("piedro paskal");
         series mandalorian = new series("mandalorean","adventure in space", false, categoyList, stars, seasonList);
-
-
 
     }
 
