@@ -20,6 +20,8 @@ public abstract class Content implements Serializable {
         this.rating = rating;
     }
 
+    abstract String toStirng();
+
     //setter kai getter gia title
     public String getTitle() {
         return title;

@@ -8,7 +8,7 @@ public class Data implements Serializable {
     private ArrayList<Movies> movies;
     private ArrayList<series> series;
     private ArrayList<User> users;
-    private ArrayList<admin> admins;
+    private ArrayList<Admin> admins;
 
     public Data() {
         movies = new ArrayList<>();
@@ -17,28 +17,22 @@ public class Data implements Serializable {
         admins = new ArrayList<>();
     }
 
+    // add
     public void movieAdd(Movies newMovie) {movies.add(newMovie);}
 
     public void seriesAdd(series newSeries) {series.add(newSeries);}
 
     public void userAdd(User newUser) {users.add(newUser);}
-    public void adminAdd(User newAdmin) {users.add(newAdmin);}
+    public void adminAdd(Admin newAdmin) {admins.add(newAdmin);}
 
+    // getters
     public ArrayList<Movies> getMovies() {return movies;}
 
     public ArrayList<series> getSeries() {return series;}
 
     public ArrayList<User> getUsers() {return users;}
 
-    public ArrayList<admin> getAdmins() {return admins;}
-
-    public boolean userExists(String username) {
-        for (User user : users)
-            if (user.getUsername().equals(username))
-                return true; // User exists
-
-        return false; // User does not exist
-    }
+    public ArrayList<Admin> getAdmins() {return admins;}
 
 
     public void saveToFile() {

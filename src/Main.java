@@ -1,12 +1,10 @@
+import api.Data;
 import api.episode;
 import api.season;
 import api.series;
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
+import javax.swing.*;
 import java.io.IOException;
-import java.util.List;
 import java.util.ArrayList;
 
 /**
@@ -16,6 +14,10 @@ import java.util.ArrayList;
  * ************* ΜΗ ΣΒΗΣΕΤΕ ΑΥΤΗ ΤΗΝ ΚΛΑΣΗ ************
  */
 public class Main {
+    private JFrame frame;
+    private Data data;
+
+
     public static void main(String[] args) throws IOException {
         episode ep1 = new episode(45);
         episode ep2 = new episode(46);
@@ -37,8 +39,11 @@ public class Main {
         ArrayList<String> stars = new ArrayList<>();
         stars.add("adrew tate");
         stars.add("piedro paskal");
-        series mandalorian = new series("mandalorean","adventure in space", false, categoyList, stars, seasonList);
+        series mandalorian = new series("mandalorean", "adventure in space", false, categoyList, stars, seasonList);
 
     }
-
 }
+
+
+
+

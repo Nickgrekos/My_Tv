@@ -4,19 +4,35 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="1st commits">
+    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="5th commit">
+      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/MyTV/api/admin.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/api/Admin.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/api/ReviewRating.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/LoginPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/ResultPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/SearchPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/StartPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mandalorean.series.txt" beforeDir="false" afterPath="$PROJECT_DIR$/mandalorean.series.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/Main.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/Main.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/episode.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/episode.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/season.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/season.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/series.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/series.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/episode.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/season.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/series.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/user.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Accounts.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Accounts.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/api/Content.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Content.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/episode.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/episode.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/season.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/season.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/series.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/series.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/FileManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Movies.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Movies.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Review.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Search.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/TODELETE.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/RegistrationPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/RegistrationPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/ReviewForm.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/ReviewPage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,7 +101,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Application.RegistrationPage">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="MyTV" />
@@ -93,8 +109,22 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="RegistrationPage" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="gui.RegistrationPage" />
+      <module name="MyTV" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="gui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.RegistrationPage" />
         <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
@@ -108,20 +138,59 @@
       <option name="presentableId" value="Default" />
       <updated>1698704670560</updated>
     </task>
-    <task id="LOCAL-00001" summary="1st commit">
+    <task id="LOCAL-00001" summary="2nd commit">
       <option name="closed" value="true" />
-      <created>1702671133299</created>
+      <created>1702762678513</created>
       <option name="number" value="00001" />
       <option name="presentableId" value="LOCAL-00001" />
       <option name="project" value="LOCAL" />
-      <updated>1702671133299</updated>
+      <updated>1702762678513</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="3rd commit">
+      <option name="closed" value="true" />
+      <created>1702849435374</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1702849435374</updated>
+    </task>
+    <task id="LOCAL-00003" summary="4th commit">
+      <option name="closed" value="true" />
+      <created>1702897965868</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1702897965868</updated>
+    </task>
+    <task id="LOCAL-00004" summary="5th commit">
+      <option name="closed" value="true" />
+      <created>1702938911470</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1702938911476</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="add deadline" />
     <MESSAGE value="1st commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="1st commit" />
+    <MESSAGE value="2nd commit" />
+    <MESSAGE value="3rd commit" />
+    <MESSAGE value="4th commit" />
+    <MESSAGE value="5th commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="5th commit" />
   </component>
 </project>
