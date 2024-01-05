@@ -7,58 +7,62 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class RegistrationPage extends JFrame {
+public class RegistrationPage extends JDialog {
 
     private JTextField firstNameField, lastNameField, usernameField;
     private JPasswordField passwordField;
     private JButton registerButton;
     private Data data;
 
-    public RegistrationPage(Data data) {
-        this.data = data;
-        setTitle("Sign Up");
-        setSize(400, 300);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        initFields();
-        addFields();
-
-        setLocationRelativeTo(null); // Center the frame
+    public RegistrationPage(JFrame parent) {
+        super(parent, "Registration Page", true);
+        setLocation(parent.getX() + 100, parent.getY() + 100);
+        data = new Data();
+        data.loadFromFile();
+        buildUI(parent);
+        pack();
         setVisible(true);
     }
 
-    private void initFields() {
-        usernameField = new JTextField(20);
-        passwordField = new JPasswordField(20);
-        registerButton = new JButton("Create Account");
+    final private void buildUI(JFrame parent) {
+        setLayout(new BorderLayout());
 
+        usernameField = new JTextField(20);
+        firstNameField = new JTextField(20);
+        lastNameField = new JTextField(20);
+        passwordField = new JPasswordField(20);
+
+        JPanel panelData = new JPanel(new GridLayout(4, 2));
+
+        panelData.add(new JLabel("First Name:"));
+        panelData.add(firstNameField);
+
+        panelData.add(new JLabel("Last Name:"));
+        panelData.add(lastNameField);
+
+        panelData.add(new JLabel("Username:"));
+        panelData.add(usernameField);
+
+        panelData.add(new JLabel("Password:"));
+        panelData.add(passwordField);
+
+        add(panelData, BorderLayout.CENTER);
+
+        JPanel panelButtons = new JPanel();
+        registerButton = new JButton("Create Account");
         registerButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                register();
-            }
+                    register(parent);
+                }
         });
+
+        panelButtons.add(registerButton);
+        add(panelButtons, BorderLayout.PAGE_END);
     }
 
-    private void addFields() {
-        setLayout(new GridLayout(3, 2));
-
-        add(new JLabel("First Name:"));
-        add(firstNameField);
-
-        add(new JLabel("Last Name:"));
-        add(lastNameField);
-
-        add(new JLabel("Username:"));
-        add(usernameField);
-
-        add(new JLabel("Password:"));
-        add(passwordField);
-
-        add(registerButton);
-    }
-
-    private void register() {
+    private void register(JFrame parent) {
         String firstName = firstNameField.getText();
         String lastName = lastNameField.getText();
         String username = usernameField.getText();
@@ -74,7 +78,7 @@ public class RegistrationPage extends JFrame {
         else {
             User newUser = new User(username, password, firstName, lastName);
             data.userAdd(newUser); // adding user
-            //new ............ moving to the next page
+            new UserMenuPage(parent,data, newUser);
         }
     }
 

@@ -10,28 +10,27 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-public class SearchPage extends JFrame {
+public class SearchPage extends JDialog {
     private JTextField titleField, protagonistField;
     private JRadioButton movieRadioButton, seriesRadioButton, adultYesRadioButton, adultNoRadioButton;
     private JComboBox<String> categoryComboBox;
     private JSpinner ratingSpinner;
+    private Accounts account;
     private Data data;
 
-    public SearchPage(Data data, Accounts account) {
+    public SearchPage(JFrame parent, Data data, Accounts account) {
+        super(parent, "Search Page", true);
+        setLocation(parent.getX() + 100, parent.getY() + 100);
         this.data = data;
-        setTitle("Search Page");
-        setSize(400, 300);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-        initFields();
-        addFields(data,account);
-
-        // Display the frame
-        setLocationRelativeTo(null);
+        this.account = account;
+        buildUI(parent);
+        pack();
         setVisible(true);
     }
 
-    private void initFields() {
+    private void buildUI(JFrame parent) {
+        setLayout(new BorderLayout());
+
         titleField = new JTextField(20);
         protagonistField = new JTextField(20);
         movieRadioButton = new JRadioButton("Movie");
@@ -40,7 +39,6 @@ public class SearchPage extends JFrame {
         adultNoRadioButton = new JRadioButton("No");
         categoryComboBox = new JComboBox<>(new String[]{"","Thriller","Drama","Sci-Fi","Comedy","Action"});
 
-        // Create button groups
         ButtonGroup typeGroup = new ButtonGroup();
         typeGroup.add(movieRadioButton);
         typeGroup.add(seriesRadioButton);
@@ -49,49 +47,54 @@ public class SearchPage extends JFrame {
         adultGroup.add(adultYesRadioButton);
         adultGroup.add(adultNoRadioButton);
 
-        // Create spinner for minimum rating
+
         SpinnerNumberModel ratingModel = new SpinnerNumberModel(0.0, 0.0, 5.0, 0.1);
         ratingSpinner = new JSpinner(ratingModel);
-    }
 
-    private void addFields(Data data,Accounts account) {
-        setLayout(new GridLayout(7, 2));
+        JPanel panelData = new JPanel(new GridLayout(7, 2));
 
-        add(new JLabel("Title:"));
-        add(titleField);
+        panelData.add(new JLabel("Title:"));
+        panelData.add(titleField);
 
-        add(new JLabel("Type:"));
+        panelData.add(new JLabel("Type:"));
         JPanel typePanel = new JPanel();
         typePanel.add(movieRadioButton);
         typePanel.add(seriesRadioButton);
-        add(typePanel);
+        panelData.add(typePanel);
 
-        add(new JLabel("18+:"));
+        panelData.add(new JLabel("18+:"));
         JPanel adultPanel = new JPanel();
         adultPanel.add(adultYesRadioButton);
         adultPanel.add(adultNoRadioButton);
-        add(adultPanel);
+        panelData.add(adultPanel);
 
-        add(new JLabel("Category:"));
-        add(categoryComboBox);
+        panelData.add(new JLabel("Category:"));
+        panelData.add(categoryComboBox);
 
-        add(new JLabel("Protagonist:"));
-        add(protagonistField);
+        panelData.add(new JLabel("Protagonist:"));
+        panelData.add(protagonistField);
 
-        add(new JLabel("Minimum Rating:"));
-        add(ratingSpinner);
+        panelData.add(new JLabel("Minimum Rating:"));
+        panelData.add(ratingSpinner);
+
+        add(panelData, BorderLayout.CENTER);
+
+        JPanel panelButtons = new JPanel();
 
         JButton searchButton = new JButton("Search");
         searchButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                performSearch(data,account);
+                performSearch(parent);
             }
         });
-        add(searchButton);
+        panelButtons.add(searchButton);
+        add(panelButtons, BorderLayout.PAGE_END);
     }
 
-    private void performSearch(Data data,Accounts account) {
+
+
+    private void performSearch(JFrame parent) {
         String title = titleField.getText();
         boolean isMovie = movieRadioButton.isSelected();
         boolean isSeries = seriesRadioButton.isSelected();
@@ -106,7 +109,7 @@ public class SearchPage extends JFrame {
         if (result.isEmpty()) // no results
             JOptionPane.showMessageDialog(this, "No content matches your criteria!", "Error", JOptionPane.ERROR_MESSAGE);
         else
-            //new ResultPage(...); // moving to result page
+            new ResultPage(parent,data, account, result); // moving to result page
 
 
     }

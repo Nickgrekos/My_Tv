@@ -1,7 +1,5 @@
 package api;
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 //αυθαιρετη κλαση περιεχομενου
@@ -73,4 +71,16 @@ public abstract class Content implements Serializable {
     public Integer getRating(){
         return rating;
     }
+
+    public float averageRating(Data data) {
+        float sum=0;
+        int count=0;
+        for (User u : data.getUsers())
+            if (u.getReviewsRatings().containsKey(title)) {
+                sum += u.getReviewsRatings().get(title).getRating();
+                count++;
+            }
+        return sum/count;
+    }
+
 }

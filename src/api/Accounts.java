@@ -31,17 +31,16 @@ public abstract class Accounts implements Serializable {
 
 
         if(isMovie) // only movies
-            mediaList.addAll(data.getMovies());
+            mediaList.addAll(data.getMovies().values());
         else if (isSeries) // only series
-            mediaList.addAll(data.getSeries());
+            mediaList.addAll(data.getSeries().values());
         else { // all content - checklist was empty
-            mediaList.addAll(data.getMovies());
-            mediaList.addAll(data.getSeries());
+            mediaList.addAll(data.getMovies().values());
+            mediaList.addAll(data.getSeries().values());
         }
         for (Content media : mediaList)
             if ((title == null || Objects.equals(media.getTitle(), title)) && (category == null || media.getCategory().contains(category)) && (isPgRated == null || media.getIsPgRated()) && (media.getRating() >= minRating))
                 results.add(media);
-
 
         return results;
     }
@@ -59,6 +58,4 @@ public abstract class Accounts implements Serializable {
         return null; // Account does not exist
 
     }
-
-
 }

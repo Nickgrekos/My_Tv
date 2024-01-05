@@ -3,32 +3,33 @@ package api;
 import java.io.*;
 import java.util.ArrayList;
 import java.io.Serializable;
+import java.util.HashMap;
 
 public class Data implements Serializable {
-    private ArrayList<Movies> movies;
-    private ArrayList<series> series;
+    private HashMap<String, Movies> movies;
+    private HashMap<String, series> series;
     private ArrayList<User> users;
     private ArrayList<Admin> admins;
 
     public Data() {
-        movies = new ArrayList<>();
-        series = new ArrayList<>();
+        movies = new HashMap<>();
+        series = new HashMap<>();
         users = new ArrayList<>();
         admins = new ArrayList<>();
     }
 
     // add
-    public void movieAdd(Movies newMovie) {movies.add(newMovie);}
+    public void movieAdd(Movies newMovie) {movies.put(newMovie.getTitle(),newMovie);}
 
-    public void seriesAdd(series newSeries) {series.add(newSeries);}
+    public void seriesAdd(series newSeries) {series.put(newSeries.getTitle(),newSeries);}
 
     public void userAdd(User newUser) {users.add(newUser);}
     public void adminAdd(Admin newAdmin) {admins.add(newAdmin);}
 
     // getters
-    public ArrayList<Movies> getMovies() {return movies;}
+    public HashMap<String, Movies> getMovies() {return movies;}
 
-    public ArrayList<series> getSeries() {return series;}
+    public HashMap<String, series> getSeries() {return series;}
 
     public ArrayList<User> getUsers() {return users;}
 

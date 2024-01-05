@@ -6,7 +6,7 @@ import java.util.Objects;
 
 public class User extends Accounts {
     String firstName, lastName;
-    ArrayList<String> favorites;
+    ArrayList<Content> favorites;
     HashMap<String,ReviewRating> reviews_ratings;
 
     public User(String username, String password, String firstName, String lastName) {
@@ -17,11 +17,28 @@ public class User extends Accounts {
         this.reviews_ratings = new HashMap<>();
     }
 
-    public void setReviewsRatings(String title,String review,float rating){
-        reviews_ratings.put(title,new ReviewRating(review,rating));
+    public ArrayList<Content> getFavorites() { return favorites;}
+    public boolean isFavorite(Content content) {return favorites.contains(content);}
+    public void addFavorite(Content content) {favorites.add(content);}
+    public void removeFavorite(Content content) {favorites.remove(content);}
+
+
+    public void setReviewsRatings(String title, ReviewRating newReviewRating){
+        reviews_ratings.remove(title);
+        reviews_ratings.put(title,newReviewRating);
     }
+    public ReviewRating reviewExists(Data data,Content selectedContent) {
+        if (reviews_ratings.containsKey(selectedContent.getTitle()))
+            return reviews_ratings.get(selectedContent.getTitle());
+        return null;
+    }
+    public void reviewRatingAdd(String title, ReviewRating newReviewRating) {
+        reviews_ratings.put(title, newReviewRating);
+    }
+    public void reviewRatingDelete(String title) {reviews_ratings.remove(title);}
 
     public HashMap<String,ReviewRating> getReviewsRatings() {return reviews_ratings;}
+
 
     public static boolean userExists(Data data,String username) {
         for (User user : data.getUsers())
@@ -30,30 +47,4 @@ public class User extends Accounts {
 
         return false; // User does not exist
     }
-
-    public ReviewRating reviewExists(Data data,Content selectedContent) {
-        for (User u : data.getUsers())
-            if (username.equals(u.getUsername()))
-                if (u.getReviewsRatings().containsKey(selectedContent.getTitle()))
-                    return u.getReviewsRatings().get(selectedContent.getTitle()); //return the existing review/rating
-
-        return null; // No review/rating
-    }
-
-
-    public void reviewRatingAdd(Data data,String title, ReviewRating newReviewRating) {
-        for (User u : data.getUsers())
-            if (username.equals(u.getUsername())) // find user
-                u.getReviewsRatings().put(title,newReviewRating); // add the review and rating
-    }
-
-    public void reviewRatingDelete(Data data,String title) {
-        for (User u : data.getUsers())
-            if (username.equals(u.getUsername())) // find user
-                u.getReviewsRatings().remove(title); // delete review-rating of given title
-    }
-
-
-
-
 }

@@ -4,7 +4,6 @@ import api.Data;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -13,22 +12,21 @@ public class StartPage extends JFrame {
 
     private JButton loginButton;
     private JButton signUpButton;
+    private JFrame frame;
     private Data data;
 
-    public StartPage(Data data) {
-        this.data = data;
-        setTitle("Start Page");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(400, 300);
-
-        initFields(data);
-        addFields();
-
-        setLocationRelativeTo(null); // Center the frame on the screen
-        setVisible(true);
+    public StartPage() {
+        frame = new JFrame("Project");
+        frame.setSize(300, 200);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        buildUI();
+        data = new Data();
+        data.loadFromFile();
+        frame.setVisible(true);
     }
 
-    private void initFields(Data data) {
+    final private void buildUI() {
         loginButton = new JButton("Login");
         signUpButton = new JButton("Sign Up");
 
@@ -36,27 +34,20 @@ public class StartPage extends JFrame {
         loginButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new LoginPage(data);
+                new LoginPage(frame);
             }
         });
+
         // if Sign Up is clicked move to Registration Page
         signUpButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new RegistrationPage(data);
+                new RegistrationPage(frame);
             }
         });
+
+        frame.setLayout(new FlowLayout(FlowLayout.CENTER));
+        frame.add(loginButton);
+        frame.add(signUpButton);
     }
-
-    private void addFields() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new FlowLayout(FlowLayout.CENTER));
-
-        panel.add(loginButton);
-        panel.add(signUpButton);
-
-        add(panel);
-    }
-
-
 }

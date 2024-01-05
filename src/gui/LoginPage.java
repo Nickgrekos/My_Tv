@@ -2,57 +2,70 @@ package gui;
 
 import api.Accounts;
 import api.Data;
+import api.User;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class LoginPage extends JFrame {
+public class LoginPage extends JDialog {
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JButton loginButton;
     private Data data;
 
-    public LoginPage(Data data) {
-        this.data = data;
-        setTitle("Login Page");
-        setSize(400, 300);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-
-        initFields(data);
-        addFields();
+    public LoginPage(JFrame parent) {
+        super(parent, "Login Page", true);
+        setLocation(parent.getX() + 100, parent.getY() + 100);
+        data = new Data();
+        data.loadFromFile();
+        buildUI(parent);
+        pack();
+        setVisible(true);
     }
 
-    private void initFields(Data data) {
+
+    final private void buildUI(JFrame parent) {
+        setLayout(new BorderLayout());
+
         usernameField = new JTextField(20);
         passwordField = new JPasswordField(20);
-        loginButton = new JButton("Login");
 
+        JPanel panelData = new JPanel(new GridLayout(2, 2));
+
+        panelData.add(new JLabel("Username:"));
+        panelData.add(usernameField);
+
+        panelData.add(new JLabel("Password:"));
+        panelData.add(passwordField);
+
+        add(panelData, BorderLayout.CENTER);
+
+        JPanel panelButtons = new JPanel(new FlowLayout(FlowLayout.CENTER)); // Panel for login button
+        loginButton = new JButton("Login");
         loginButton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(ActionEvent e) {login(data);}
+            public void actionPerformed(ActionEvent e) {
+                login(parent);
+            }
         });
+
+        panelButtons.add(loginButton);
+        add(panelButtons, BorderLayout.PAGE_END);
     }
 
-    private void addFields() {
-        setLayout(new GridLayout(3, 2));
-        add(new JLabel("Username:"));
-        add(usernameField);
-        add(new JLabel("Password:"));
-        add(passwordField);
-        add(loginButton);
-    }
 
-    public void login(Data data) {
+    public void login(JFrame parent) {
         String username = usernameField.getText();
         String password = new String(passwordField.getPassword());
         Accounts account = Accounts.authentication(data,username,password);
 
         if(account == null)
             JOptionPane.showMessageDialog(this, "Account does NOT exist!", "Error", JOptionPane.ERROR_MESSAGE);
-        else
-            //new ............ moving to the next page
+        else if(account instanceof User) //user account
+            new UserMenuPage(parent, data, (User)account);
+        // else if // admin account
     }
 
 
