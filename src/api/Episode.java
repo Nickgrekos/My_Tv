@@ -1,8 +1,14 @@
 package api;
 //κλαση επεισοδιο
-public class episode {
+public class Episode {
+    String title;
     int duration;
-    public episode (int minutes){
+
+    public String getTitle() {
+        return title;
+    }
+
+    public Episode(int minutes){
         duration = minutes;
     }
     public void setDuration(int minutes)
@@ -16,6 +22,8 @@ public class episode {
 
     @Override
     public String toString() {
-        return duration + "minutes\n";
+        StringBuilder b = new StringBuilder("title: " + title);
+        b.append( " duration:" + duration + "minutes\n");
+        return b.toString();
     }
 }

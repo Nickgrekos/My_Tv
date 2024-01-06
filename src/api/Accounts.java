@@ -1,9 +1,8 @@
 package api;
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public abstract class Accounts implements Serializable {
+public abstract class Accounts {
     public String username, password;
 
     public Accounts(String username, String password) {
@@ -39,7 +38,7 @@ public abstract class Accounts implements Serializable {
             mediaList.addAll(data.getSeries().values());
         }
         for (Content media : mediaList)
-            if ((title == null || Objects.equals(media.getTitle(), title)) && (category == null || media.getCategory().contains(category)) && (isPgRated == null || media.getIsPgRated()) && (media.getRating() >= minRating))
+            if ((title == null || Objects.equals(media.getTitle(), title)) && (category == null || media.getCategorys().contains(category)) && (isPgRated == null || media.getIsPgRated()) && (media.getAvgRating() >= minRating))
                 results.add(media);
 
         return results;

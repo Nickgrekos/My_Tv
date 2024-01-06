@@ -2,12 +2,11 @@ package api;
 
 import java.io.*;
 import java.util.ArrayList;
-import java.io.Serializable;
 import java.util.HashMap;
 
 public class Data implements Serializable {
     private HashMap<String, Movies> movies;
-    private HashMap<String, series> series;
+    private HashMap<String, Series> series;
     private ArrayList<User> users;
     private ArrayList<Admin> admins;
 
@@ -21,7 +20,14 @@ public class Data implements Serializable {
     // add
     public void movieAdd(Movies newMovie) {movies.put(newMovie.getTitle(),newMovie);}
 
-    public void seriesAdd(series newSeries) {series.put(newSeries.getTitle(),newSeries);}
+    public void deleteMovie(String title){
+        movies.remove(title);
+    }
+    public void deleteSeries(String title){
+        series.remove(title);
+    }
+
+    public void seriesAdd(Series newSeries) {series.put(newSeries.getTitle(),newSeries);}
 
     public void userAdd(User newUser) {users.add(newUser);}
     public void adminAdd(Admin newAdmin) {admins.add(newAdmin);}
@@ -29,7 +35,7 @@ public class Data implements Serializable {
     // getters
     public HashMap<String, Movies> getMovies() {return movies;}
 
-    public HashMap<String, series> getSeries() {return series;}
+    public HashMap<String, Series> getSeries() {return series;}
 
     public ArrayList<User> getUsers() {return users;}
 

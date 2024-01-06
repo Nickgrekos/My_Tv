@@ -2,23 +2,57 @@ package api;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
+
 //αυθαιρετη κλαση περιεχομενου
 public abstract class Content implements Serializable {
     private String title, description;
     private boolean isPgRated;
-    private ArrayList<String> category, stars;
-    private int rating;
+    private ArrayList<String> categorys, stars;
+    private float AvgRating;
+    private HashMap<String, ReviewRating> reviewRatingList;
 
-    public Content(String title, String description, boolean isPgRated, ArrayList<String> category, ArrayList<String> stars, Integer rating) {
+    public Content(String title, String description, boolean isPgRated, ArrayList<String> category, ArrayList<String> stars) {
         this.title = title;
-        this.category = category;
+        this.categorys = category;
         this.description = description;
         this.isPgRated = isPgRated;
         this.stars = stars;
-        this.rating = rating;
+        updateAvgRating();
+        this.reviewRatingList = new HashMap<>();
+    }
+    private void updateAvgRating(){
+        if (getNumberOfRatings()== 0){
+            AvgRating = 0;
+        }
+        else{
+            float sum= 0;
+            for (String user : reviewRatingList.keySet()){
+                sum += reviewRatingList.get(user).getRating();
+            }
+            AvgRating = sum / getNumberOfRatings();
+        }
+    }
+    public void addReview(String username, ReviewRating reviewRating){
+        reviewRatingList.put(username, reviewRating);
+        updateAvgRating();
     }
 
-    abstract String toStirng();
+    public void deleteReview(String username){
+        reviewRatingList.remove(username);
+        updateAvgRating();
+    }
+
+    public String toStringReviewRatignList(){
+        StringBuilder s = new StringBuilder();
+        for (String user : reviewRatingList.keySet()) {
+            s.append(reviewRatingList.get(user).getReviewer() + ":\n   ");
+            s.append("rating: " + String.valueOf(reviewRatingList.get(user).getRating()) + "\n   ");
+            s.append("review: " + reviewRatingList.get(user).getReview());
+        }
+        return s.toString();
+    }
+
 
     //setter kai getter gia title
     public String getTitle() {
@@ -48,11 +82,11 @@ public abstract class Content implements Serializable {
 
 
     //setter kai getter gia category
-    public ArrayList<String> getCategory() {
-        return category;
+    public ArrayList<String> getCategorys(){
+        return categorys;
     }
-    public void setCategory(ArrayList<String> category){
-        this.category = category;
+    public void setCategorys(ArrayList<String> categorys){
+        this.categorys = categorys;
     }
 
     //setter kai getter gia stars
@@ -64,12 +98,22 @@ public abstract class Content implements Serializable {
     }
 
     //setter-getter for rating
-    public void setRating(Integer rating){
-        this.rating = rating;
+    public void setAvgRating(Integer rating){
+        this.AvgRating = rating;
     }
 
-    public Integer getRating(){
-        return rating;
+    public float getAvgRating(){
+        return AvgRating;
+    }
+
+    public int getNumberOfRatings(){
+        if (reviewRatingList == null)
+            return 0;
+        int count=0;
+        for (String name : reviewRatingList.keySet()){
+            count++;
+        }
+        return count;
     }
 
     public float averageRating(Data data) {

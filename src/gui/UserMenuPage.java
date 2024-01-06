@@ -1,14 +1,15 @@
 package gui;
 
-import api.Data;
-import api.User;
+
+import src.api.Data;
+import src.api.User;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class UserMenuPage extends JDialog {
+public class   UserMenuPage extends JDialog {
     JButton searchButton, favButton;
     Data data;
     User account;
@@ -48,3 +49,5 @@ public class UserMenuPage extends JDialog {
         add(panelButtons, BorderLayout.PAGE_END);
     }
 }
+
+

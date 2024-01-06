@@ -6,12 +6,18 @@ import java.time.format.DateTimeFormatter;
 public class ReviewRating {
     String review,date;
     float rating;
+    String reviewer;
 
-    public ReviewRating(String review, float rating) {
+    public ReviewRating(String review, float rating, String reviewer) {
         this.review = review;
         this.rating = rating;
         this.date = getCurrentDate();
+        this.reviewer = reviewer;
     }
+    public String getReviewer(){
+        return reviewer;
+    }
+    
 
     public void setReview(String review) {this.review = review;}
     public String getReview() {return review;}
