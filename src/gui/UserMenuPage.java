@@ -17,7 +17,7 @@ public class   UserMenuPage extends JDialog {
     User account;
 
     public UserMenuPage(JFrame parent, Data data, User account) {
-        super(parent, "Menu", true);
+        super(parent, "UserMenu", true);
         setLocation(parent.getX() + 100, parent.getY() + 100);
         this.data = data;
         this.account = account;

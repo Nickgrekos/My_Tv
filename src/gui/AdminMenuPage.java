@@ -18,7 +18,7 @@ public class AdminMenuPage extends JDialog {
     Admin account;
 
     public AdminMenuPage(JFrame parent, Data data, Admin account) {
-        super(parent, "Menu", true);
+        super(parent, "AdminMenu", true);
         setLocation(parent.getX() + 100, parent.getY() + 100);
         this.data = data;
         this.account = account;
@@ -40,7 +40,7 @@ public class AdminMenuPage extends JDialog {
         });
         panelButtons.add(searchButton);
 
-        addContentButton = new JButton("Add a Movie");
+        addContentButton = new JButton("Add Content");
 
         addContentButton.addActionListener(new ActionListener() {
             @Override
@@ -48,7 +48,7 @@ public class AdminMenuPage extends JDialog {
                 //new FavoritesPage(parent,data,"Favorites List", account, account.getFavorites());
             }
         });
-        panelButtons.add(editContentButton);
+        panelButtons.add(addContentButton);
 
 
         editContentButton = new JButton("Edit content");
@@ -58,7 +58,7 @@ public class AdminMenuPage extends JDialog {
                 //
             }
         });
-        panelButtons.add(deleteContentButton);
+        panelButtons.add(editContentButton);
 
 
         deleteContentButton = new JButton("Add a Movie");

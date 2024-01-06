@@ -100,5 +100,9 @@ public class AddContentPage extends JDialog {
             }
         });
         panelButtons.add(savebutton);
+
+        add(panelButtons, BorderLayout.PAGE_END);
+        add(mainpanel,BorderLayout.PAGE_END);
+        add(panelSelectionButtons,BorderLayout.PAGE_END);
     }
 }
