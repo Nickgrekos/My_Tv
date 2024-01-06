@@ -10,7 +10,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class ShowcaseMovieToUser extends JFrame implements ActionListener {
+public class ShowcaseMovieToUser extends JDialog implements ActionListener {
 
     Data data;
     JRadioButton addToFavoritesButton;

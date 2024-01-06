@@ -4,33 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="6th commit">
-      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/FavoritesPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/UserMenuPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="new comit">
+      <change afterPath="$PROJECT_DIR$/src/gui/AddContentPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/AdminMenuPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/Main.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/episode.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/season.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/series.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/user.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/Accounts.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Accounts.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/Content.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Content.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/FileManager.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/Review.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/ReviewRating.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/ReviewRating.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/Search.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/TODELETE.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/gui/LoginPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/LoginPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/RegistrationPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/RegistrationPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/ResultPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/ResultPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/ReviewPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/ReviewPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/SearchPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/SearchPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/StartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/StartPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/Showcase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/Showcase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/ShowcaseMovieToUser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/ShowcaseMovieToUser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/TESTGUI.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/UserMenuPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/UserMenuPage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,12 +68,16 @@
     &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit4&quot;,
     &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4&quot;: &quot;&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/User/IdeaProjects/mytv-45030-4428/src&quot;,
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
   }
 }</component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\User\IdeaProjects\mytv-45030-4428\src" />
+    </key>
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
     </key>
@@ -176,7 +162,15 @@
       <option name="project" value="LOCAL" />
       <updated>1703082441737</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="new comit">
+      <option name="closed" value="true" />
+      <created>1704564887022</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1704564887022</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -184,7 +178,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/main" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
@@ -198,6 +204,7 @@
     <MESSAGE value="4th commit" />
     <MESSAGE value="5th commit" />
     <MESSAGE value="6th commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="6th commit" />
+    <MESSAGE value="new comit" />
+    <option name="LAST_COMMIT_MESSAGE" value="new comit" />
   </component>
 </project>

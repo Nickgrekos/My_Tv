@@ -1,6 +1,7 @@
 package gui;
 
 import api.Accounts;
+import api.Admin;
 import api.Data;
 import api.User;
 
@@ -65,7 +66,8 @@ public class LoginPage extends JDialog {
             JOptionPane.showMessageDialog(this, "Account does NOT exist!", "Error", JOptionPane.ERROR_MESSAGE);
         else if(account instanceof User) //user account
             new UserMenuPage(parent, data, (User)account);
-        // else if // admin account
+        else if (account instanceof Admin) //Admin account
+            new AdminMenuPage(parent, data, (Admin)account);
     }
 
 
