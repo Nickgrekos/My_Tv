@@ -3,6 +3,7 @@ import api.Data;
 import api.User;
 import gui.AddContentPage;
 import gui.AdminMenuPage;
+import gui.SearchPage;
 import gui.UserMenuPage;
 
 import javax.swing.*;
