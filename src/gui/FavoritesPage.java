@@ -66,3 +66,5 @@ public class FavoritesPage extends  JDialog {
         dialog.add(panel, BorderLayout.PAGE_END);
     }
 }
+
+

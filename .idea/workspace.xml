@@ -4,14 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="6th commit">
+    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="new commit3">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/MyTV/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/Main.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/season.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/season.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/series.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/series.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/user.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/user.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/UserMenuPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/UserMenuPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/AddContentPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/AddContentPage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,7 +26,6 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-    <option name="RESET_MODE" value="KEEP" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -68,12 +64,16 @@
     &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit4&quot;,
     &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4&quot;: &quot;&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/User/IdeaProjects/mytv-45030-4428/src&quot;,
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
   }
 }</component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\User\IdeaProjects\mytv-45030-4428\src" />
+    </key>
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
     </key>
@@ -81,7 +81,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.RegistrationPage">
+  <component name="RunManager" selected="Application.Main">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="MyTV" />
@@ -104,8 +104,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.RegistrationPage" />
         <item itemvalue="Application.Main" />
+        <item itemvalue="Application.RegistrationPage" />
       </list>
     </recent_temporary>
   </component>
@@ -158,7 +158,31 @@
       <option name="project" value="LOCAL" />
       <updated>1703082441737</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="new comit">
+      <option name="closed" value="true" />
+      <created>1704564887022</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1704564887022</updated>
+    </task>
+    <task id="LOCAL-00007" summary="new comit2">
+      <option name="closed" value="true" />
+      <created>1704572947314</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1704572947314</updated>
+    </task>
+    <task id="LOCAL-00008" summary="new commit3">
+      <option name="closed" value="true" />
+      <created>1704575418913</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1704575418913</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -166,7 +190,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/main" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
@@ -180,6 +216,9 @@
     <MESSAGE value="4th commit" />
     <MESSAGE value="5th commit" />
     <MESSAGE value="6th commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="6th commit" />
+    <MESSAGE value="new comit" />
+    <MESSAGE value="new comit2" />
+    <MESSAGE value="new commit3" />
+    <option name="LAST_COMMIT_MESSAGE" value="new commit3" />
   </component>
 </project>

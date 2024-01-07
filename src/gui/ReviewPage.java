@@ -1,5 +1,9 @@
 package gui;
-import api.*;
+
+import api.Content;
+import api.Data;
+import api.ReviewRating;
+import api.User;
 
 import javax.swing.*;
 import java.awt.*;
@@ -57,9 +61,9 @@ public class ReviewPage extends JDialog {
                         JOptionPane.showMessageDialog(null, "Please fill in all fields", "Error", JOptionPane.ERROR_MESSAGE);
                     else {
                         if (reviewRating == null)
-                            account.reviewRatingAdd(selectedContent.getTitle(), new ReviewRating(reviewTextField.getText(), ((Number) ratingSpinner.getValue()).floatValue()));
+                            account.reviewRatingAdd(data, selectedContent.getTitle(), new ReviewRating(reviewTextField.getText(), ((Number)ratingSpinner.getValue()).floatValue(),  account.getFirstName()));
                         else
-                            account.setReviewsRatings(selectedContent.getTitle(), new ReviewRating(reviewTextField.getText(), ((Number) ratingSpinner.getValue()).floatValue()));
+                            account.setReviewsRatings(data, selectedContent.getTitle(), new ReviewRating(reviewTextField.getText(), ((Number) ratingSpinner.getValue()).floatValue(), account.getFirstName()));
 
                         dispose();
                     }
@@ -75,7 +79,7 @@ public class ReviewPage extends JDialog {
                     int confirm = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete this review?", "Confirm Deletion", JOptionPane.YES_NO_OPTION);
 
                     if (confirm == JOptionPane.YES_OPTION) {
-                        account.reviewRatingDelete(selectedContent.getTitle());
+                        account.reviewRatingDelete(data, selectedContent.getTitle());
                         dispose();
                     }
                 }
@@ -94,8 +98,7 @@ public class ReviewPage extends JDialog {
             add(panelButtons, BorderLayout.PAGE_END);
         }
     }
-
-
-
 }
+
+
 
