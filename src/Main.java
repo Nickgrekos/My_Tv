@@ -6,6 +6,15 @@ import api.series;
 import javax.swing.*;
 import java.io.IOException;
 import java.util.ArrayList;
+import api.Admin;
+import api.Data;
+import api.User;
+import gui.AddContentPage;
+import gui.AdminMenuPage;
+import gui.SearchPage;
+import gui.UserMenuPage;
+
+import javax.swing.*;
 
 /**
  * Το πρόγραμμά σας πρέπει να έχει μόνο μία main, η οποία πρέπει να είναι η παρακάτω.
@@ -40,7 +49,7 @@ public class Main {
         stars.add("adrew tate");
         stars.add("piedro paskal");
         series mandalorian = new series("mandalorean", "adventure in space", false, categoyList, stars, seasonList);
-
+        new AddContentPage(new JFrame(),new Data(),new Admin("bob", "lasex"));
     }
 }
 
