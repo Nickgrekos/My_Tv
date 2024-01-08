@@ -45,7 +45,7 @@ public class AdminMenuPage extends JDialog {
         addContentButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                //new FavoritesPage(parent,data,"Favorites List", account, account.getFavorites());
+                new AddContentPage(parent, data, account);
             }
         });
         panelButtons.add(addContentButton);
@@ -55,17 +55,17 @@ public class AdminMenuPage extends JDialog {
         editContentButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                //
+                new SelectContentPage(parent, data, account);
             }
         });
         panelButtons.add(editContentButton);
 
 
-        deleteContentButton = new JButton("Add a Movie");
+        deleteContentButton = new JButton("delete content");
         deleteContentButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                //new FavoritesPage(parent,data,"Favorites List", account, account.getFavorites());
+                new DeleteContentPage(parent, data, account);
             }
         });
         panelButtons.add(deleteContentButton);

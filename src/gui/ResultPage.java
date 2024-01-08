@@ -110,9 +110,12 @@ public class ResultPage {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int row = table.getSelectedRow();
+                /*
                 if (row != -1) {
                     new ShowcaseMovieToUser(parent,data,account, results.get(row) );
                 }
+
+                 */
             }
         });
         panelButton.add(viewButton);

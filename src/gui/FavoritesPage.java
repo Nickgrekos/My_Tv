@@ -62,8 +62,8 @@ public class FavoritesPage extends  JDialog {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int row = table.getSelectedRow();
-                if (row != -1)
-                new ShowcaseMovieToUser(parent,data,account, favorites.get(row) ); // Moving to the display page
+                //if (row != -1)
+                //new ShowcaseMovieToUser(parent,data,account, favorites.get(row) ); // Moving to the display page
             }
         });
         panel.add(viewButton);

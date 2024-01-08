@@ -15,8 +15,8 @@ public class Main {
 
 
     public static void main(String[] args) {
-        //new AddContentPage(new JFrame(),new Data(),new Admin("bob", "lasex"));
-        new StartPage();
+        new AdminMenuPage(new JFrame(),new Data(),new Admin("bob", "lasex"));
+        //new StartPage();
     }
 }
 
