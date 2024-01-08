@@ -210,7 +210,7 @@ public class ShowcasePage extends JDialog {
             addReviewButton.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    //new AddRebviewPage(parent, data, account, title);
+                    new ReviewPage(parent, data,(User)account, data.getSeries().get(title),content.reviewExists(account.getUsername()));
                 }
             });
         }
