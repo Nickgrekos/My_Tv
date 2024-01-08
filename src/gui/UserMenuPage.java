@@ -12,7 +12,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class   UserMenuPage extends JDialog {
-    JButton searchButton, favButton;
+    JButton searchButton, favButton, logoutButton;
     Data data;
     User account;
 
@@ -43,11 +43,22 @@ public class   UserMenuPage extends JDialog {
         favButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new FavoritesPage(parent,data,"Favorites List", account, account.getFavorites());
+                new FavoritesPage(parent,data, account);
             }
         });
         panelButtons.add(favButton);
 
+        logoutButton = new JButton("Logout"); // Step 2
+        logoutButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                data.saveToFile();
+                dispose(); // Close the current dialog
+                parent.dispose(); // Close the main frame
+                System.exit(0); // Terminate the program
+            }
+        });
+        panelButtons.add(logoutButton);
         add(panelButtons, BorderLayout.PAGE_END);
     }
 }

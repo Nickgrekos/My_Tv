@@ -78,6 +78,7 @@ public class RegistrationPage extends JDialog {
         else {
             User newUser = new User(username, password, firstName, lastName);
             data.userAdd(newUser); // adding user
+            dispose();
             new UserMenuPage(parent,data, newUser);
         }
     }

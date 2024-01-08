@@ -1,17 +1,15 @@
 package gui;
 
-import api.Data;
-import api.Movies;
-import api.ReviewRating;
-import api.User;
+import api.*;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
-public class ShowcaseMovieToUser extends JDialog implements ActionListener {
-
+public class ShowcaseMovieToUser extends JDialog  {
+/*
     Data data;
     JRadioButton addToFavoritesButton;
     JTextField addReviewField;
@@ -136,5 +134,81 @@ public class ShowcaseMovieToUser extends JDialog implements ActionListener {
             ReviewRating r = new ReviewRating(addReviewField.getText(), rating, user.getFirstName());
             user.setReviewsRatings(data, movie.getTitle(), r);
         }
+    }
+
+ */
+    Data data;
+    Accounts account;
+    Content selectedContent;
+
+    public ShowcaseMovieToUser(JFrame parent, Data data, Accounts account, Content selectedContent) {
+        super(parent, "Display Page", true);
+        setLocation(parent.getX() + 100, parent.getY() + 100);
+        this.data = data;
+        this.account = account;
+        this.selectedContent = selectedContent;
+        buildUI(parent);
+        pack();
+        setVisible(true);
+    }
+
+    private void buildUI(JFrame parent) {
+        JPanel panelData = new JPanel(new GridLayout(7, 2));
+
+        // common info
+        JLabel title = new JLabel("Title: " + selectedContent.getTitle());
+        JLabel desc = new JLabel("Description: " + selectedContent.getDescription());
+        JLabel minor = new JLabel("18+: " + (selectedContent.getIsPgRated() ? "Yes" : "No"));
+        JLabel cat = new JLabel("Categories: " + selectedContent.getCategories());
+        JLabel stars = new JLabel("Protagonists: " + selectedContent.getStars());
+        panelData.add(title);
+        panelData.add(desc);
+        panelData.add(minor);
+        panelData.add(cat);
+        panelData.add(stars);
+
+        if (selectedContent instanceof Movies) { //extra movie info
+            JLabel year = new JLabel("Year: " + ((Movies)selectedContent).getYearOfDisplay());
+            JLabel duration = new JLabel("Duration: " + ((Movies)selectedContent).getDuration());
+            panelData.add(year);
+            panelData.add(duration);
+        }
+        else if (selectedContent instanceof  Series) {}
+
+        //reviews - ratings
+        JLabel revNum = new JLabel("Number of Review: " + selectedContent.getNumberOfRatings());
+        JLabel avRat = new JLabel("Average Rating: " + selectedContent.getAvgRating());
+        JLabel rev = new JLabel("Reviews: " );
+        panelData.add(revNum);
+        panelData.add(avRat);
+        panelData.add(rev);
+
+        //user reviews
+        for (ReviewRating r : selectedContent.getReviewRatingList().values()) {
+            JLabel review = new JLabel("[" + r.getReviewer() + " , " + r.getDate() + "] " + r.getReview());
+            panelData.add(review);
+        }
+
+        add(panelData, BorderLayout.CENTER);
+
+
+        JPanel panelButtons = new JPanel();
+        if (account instanceof User) { //User Buttons
+
+            JButton searchButton = new JButton("Write/Edit Review");
+            searchButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    new ReviewPage(parent, data, (User)account,selectedContent, selectedContent.reviewExists(account.getUsername()));
+                }
+            });
+            panelButtons.add(searchButton);
+        }
+        else if (account instanceof Admin) {
+            //add delete & edit
+
+        }
+        add(panelButtons, BorderLayout.PAGE_END);
+
     }
 }

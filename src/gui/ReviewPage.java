@@ -51,7 +51,7 @@ public class ReviewPage extends JDialog {
         if (reviewRating != null) { // If a review exists load the existing review/rating content into the fields
             reviewTextField.setText(reviewRating.getReview());
             ratingSpinner.setValue(reviewRating.getRating());
-
+        }
             JPanel panelButtons = new JPanel();
             saveButton = new JButton("Save");
             saveButton.addActionListener(new ActionListener() {
@@ -96,7 +96,7 @@ public class ReviewPage extends JDialog {
             panelButtons.add(cancelButton);
 
             add(panelButtons, BorderLayout.PAGE_END);
-        }
+
     }
 }
 

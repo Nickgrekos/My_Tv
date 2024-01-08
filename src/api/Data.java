@@ -65,5 +65,11 @@ public class Data implements Serializable {
             throw new RuntimeException(e);
         }
     }
+
+    public void printContent() {
+        for (String key : movies.keySet()) {
+            System.out.println(key);
+        }
+    }
 }
 

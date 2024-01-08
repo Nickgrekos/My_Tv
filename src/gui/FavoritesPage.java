@@ -3,6 +3,7 @@ package gui;
 import api.Accounts;
 import api.Content;
 import api.Data;
+import api.User;
 
 import javax.swing.*;
 import javax.swing.table.AbstractTableModel;
@@ -14,11 +15,15 @@ import java.util.ArrayList;
 public class FavoritesPage extends  JDialog {
     private JDialog dialog;
     private Data data;
+    private User account;
+    ArrayList<Content> favorites;
 
-    public FavoritesPage(JFrame parent, Data data, String title, Accounts account, ArrayList<Content> favorites) {
-        super(parent, title, true);
+    public FavoritesPage(JFrame parent, Data data, User account) {
+        super(parent, "Favorites Page", true);
         setLocation(parent.getX() + 100, parent.getY() + 100);
         this.data = data;
+        this.account = account;
+        this.favorites = account.getFavorites();
         buildUI(parent, account, favorites);
         pack();
         setVisible(true);
@@ -56,10 +61,9 @@ public class FavoritesPage extends  JDialog {
         viewButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // Getting the selected movie/series from the list
-                int viewRow = table.getSelectedRow();
-                //if (viewRow != -1)
-                //new DisplayPage(parent,data,"Result Page", account, selectedResult) // Moving to the display page
+                int row = table.getSelectedRow();
+                if (row != -1)
+                new ShowcaseMovieToUser(parent,data,account, favorites.get(row) ); // Moving to the display page
             }
         });
         panel.add(viewButton);

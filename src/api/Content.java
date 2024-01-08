@@ -82,10 +82,10 @@ public abstract class Content implements Serializable {
 
 
     //setter kai getter gia category
-    public ArrayList<String> getCategorys(){
+    public ArrayList<String> getCategories(){
         return categorys;
     }
-    public void setCategorys(ArrayList<String> categorys){
+    public void setCategories(ArrayList<String> categorys){
         this.categorys = categorys;
     }
 
@@ -116,15 +116,13 @@ public abstract class Content implements Serializable {
         return count;
     }
 
-    public float averageRating(Data data) {
-        float sum=0;
-        int count=0;
-        for (User u : data.getUsers())
-            if (u.getReviewsRatings().containsKey(title)) {
-                sum += u.getReviewsRatings().get(title).getRating();
-                count++;
-            }
-        return sum/count;
-    }
+    public HashMap<String, ReviewRating> getReviewRatingList() {return reviewRatingList;}
 
+    public ReviewRating reviewExists(String username) {
+        if (reviewRatingList.containsKey(username))
+            return reviewRatingList.get(username);
+        return null;
+    }
 }
+
+

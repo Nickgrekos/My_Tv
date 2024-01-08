@@ -25,7 +25,9 @@ public class ReviewRating {
     public void setRating(float rating) {this.rating = rating;}
     public float getRating() {return rating;}
 
-    private String getCurrentDate() {
+    public String getDate() { return date;}
+
+    public String getCurrentDate() {
         LocalDate currentDate = LocalDate.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         return currentDate.format(formatter);

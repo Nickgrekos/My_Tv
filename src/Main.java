@@ -1,10 +1,7 @@
 import api.Admin;
 import api.Data;
 import api.User;
-import gui.AddContentPage;
-import gui.AdminMenuPage;
-import gui.SearchPage;
-import gui.UserMenuPage;
+import gui.*;
 
 import javax.swing.*;
 
@@ -18,7 +15,8 @@ public class Main {
 
 
     public static void main(String[] args) {
-        new AddContentPage(new JFrame(),new Data(),new Admin("bob", "lasex"));
+        //new AddContentPage(new JFrame(),new Data(),new Admin("bob", "lasex"));
+        new StartPage();
     }
 }
 

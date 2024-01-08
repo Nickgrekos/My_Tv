@@ -1,14 +1,12 @@
 package gui;
 
-import api.Accounts;
-import api.Admin;
-import api.Data;
-import api.User;
+import api.*;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 public class LoginPage extends JDialog {
     private JTextField usernameField;
@@ -64,10 +62,14 @@ public class LoginPage extends JDialog {
 
         if(account == null)
             JOptionPane.showMessageDialog(this, "Account does NOT exist!", "Error", JOptionPane.ERROR_MESSAGE);
-        else if(account instanceof User) //user account
-            new UserMenuPage(parent, data, (User)account);
-        else if (account instanceof Admin) //Admin account
-            new AdminMenuPage(parent, data, (Admin)account);
+        else if(account instanceof User) { //user account
+            dispose();
+            new UserMenuPage(parent, data, (User) account);
+        }
+        else if (account instanceof Admin) { //Admin account
+            dispose();
+            new AdminMenuPage(parent, data, (Admin) account);
+        }
     }
 
 

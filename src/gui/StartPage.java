@@ -1,11 +1,13 @@
 package gui;
 
 import api.Data;
+import api.Movies;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 public class StartPage extends JFrame {
 
@@ -20,8 +22,6 @@ public class StartPage extends JFrame {
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         buildUI();
-        data = new Data();
-        data.loadFromFile();
         frame.setVisible(true);
     }
 
@@ -32,9 +32,7 @@ public class StartPage extends JFrame {
         // if Login is clicked move to Login Page
         loginButton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(ActionEvent e) {
-                new LoginPage(frame);
-            }
+            public void actionPerformed(ActionEvent e) { new LoginPage(frame);}
         });
 
         // if Sign Up is clicked move to Registration Page

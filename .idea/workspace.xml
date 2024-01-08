@@ -5,10 +5,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="new commit3">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/MyTV/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/Main.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/season.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/season.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/series.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/series.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/user.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/user.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/AddContentPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/AddContentPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Accounts.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Accounts.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Content.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Content.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/ReviewRating.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/ReviewRating.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/FavoritesPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/FavoritesPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/LoginPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/LoginPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/RegistrationPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/RegistrationPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/ResultPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/ResultPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/ReviewPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/ReviewPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/SearchPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/SearchPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/ShowcaseMovieToUser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/ShowcaseMovieToUser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/StartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/StartPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/UserMenuPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/UserMenuPage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
