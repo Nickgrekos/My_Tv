@@ -20,6 +20,13 @@ public class Series extends Content{
             }
         }
     }
+    public int getNumOfseasons(){
+        int i=0;
+        for(Season s: seasons){
+            i++;
+        }
+        return i;
+    }
     public ArrayList<Season> getSeasonList(){return seasons;}
 
 
