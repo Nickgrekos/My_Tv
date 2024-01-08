@@ -27,7 +27,7 @@ public class AddSeriesPage extends JDialog{
         ArrayList<String> words = new ArrayList<>();
 
         // Using regular expression to find words
-        Pattern pattern = Pattern.compile("[a-zA-Z]+");
+        Pattern pattern = Pattern.compile("[a-zA-Z-]+");
         Matcher matcher = pattern.matcher(input);
 
         while (matcher.find()) {

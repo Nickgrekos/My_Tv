@@ -20,8 +20,9 @@ public class Main {
         data = new Data();
         data.loadFromFile();
 
-        Admin newAdmin = new Admin("admin1","password1");
+        Admin newAdmin = new Admin("admin2","password2");
         data.adminAdd(newAdmin);
+        User newUser = new User("user2","password2", "user","useropoulos");
         data.saveToFile();
         new StartPage();
     }

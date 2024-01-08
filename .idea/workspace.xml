@@ -5,9 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="commit no.(?)">
-      <change afterPath="$PROJECT_DIR$/test/api/MoviesTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/Movies.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Movies.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mandalorean.series.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Content.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Content.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/AddMoviePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/AddMoviePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/AddSeriesPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/AddSeriesPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/ShowcasePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/ShowcasePage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -83,7 +87,7 @@
       <recent name="gui" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.MoviesTest">
+  <component name="RunManager" selected="Application.Main">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="MyTV" />
@@ -121,8 +125,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.MoviesTest" />
         <item itemvalue="Application.Main" />
+        <item itemvalue="JUnit.MoviesTest" />
         <item itemvalue="Application.RegistrationPage" />
       </list>
     </recent_temporary>
