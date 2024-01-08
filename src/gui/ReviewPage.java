@@ -57,17 +57,20 @@ public class ReviewPage extends JDialog {
             saveButton.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    if (reviewTextField.getText().isEmpty())
+                    if (reviewTextField.getText().isEmpty()) {
                         JOptionPane.showMessageDialog(null, "Please fill in all fields", "Error", JOptionPane.ERROR_MESSAGE);
-                    else {
-                        if (reviewRating == null)
-                            account.reviewRatingAdd(data, selectedContent.getTitle(), new ReviewRating(reviewTextField.getText(), ((Number)ratingSpinner.getValue()).floatValue(),  account.getFirstName()));
-                        else
+                    } else if (reviewTextField.getText().length() > 500) {
+                        JOptionPane.showMessageDialog(null, "Review should be 500 characters or less", "Error", JOptionPane.ERROR_MESSAGE);
+                    } else {
+                        if (reviewRating == null) {
+                            account.reviewRatingAdd(data, selectedContent.getTitle(), new ReviewRating(reviewTextField.getText(), ((Number) ratingSpinner.getValue()).floatValue(),  account.getFirstName()));
+                        } else {
                             account.setReviewsRatings(data, selectedContent.getTitle(), new ReviewRating(reviewTextField.getText(), ((Number) ratingSpinner.getValue()).floatValue(), account.getFirstName()));
+                        }
+                    }
 
                         dispose();
                     }
-                }
 
             });
             panelButtons.add(saveButton);

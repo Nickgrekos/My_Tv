@@ -4,14 +4,57 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-//αυθαιρετη κλαση περιεχομενου
+/**
+ * Abstract class representing media content.
+ * This class includes common attributes and methods for various types of content.
+ */
 public abstract class Content implements Serializable {
-    private String title, description;
+    /**
+     * The title of the content.
+     */
+    private String title;
+
+    /**
+     * The description of the content.
+     */
+    private String description;
+
+    /**
+     * Indicates if the content is PG-rated.
+     */
     private boolean isPgRated;
-    private ArrayList<String> categorys, stars;
+
+    /**
+     * List of categories associated with the content.
+     */
+    private ArrayList<String> categorys;
+
+    /**
+     * List protagonists associated with the content.
+     */
+    private ArrayList<String> stars;
+
+    /**
+     * The average rating of the content based on user reviews.
+     */
     private float AvgRating;
+
+    /**
+     * HashMap containing user reviews and ratings for the content.
+     * The key is the username, and the value is the corresponding ReviewRating object.
+     */
     private HashMap<String, ReviewRating> reviewRatingList;
 
+
+    /**
+     * Constructor for creating Content objects with specified attributes.
+     *
+     * @param title       The title of the content.
+     * @param description The description of the content.
+     * @param isPgRated   Indicates if the content is PG-rated.
+     * @param category    The categories associated with the content.
+     * @param stars       The protagonists of the content.
+     */
     public Content(String title, String description, boolean isPgRated, ArrayList<String> category, ArrayList<String> stars) {
         this.title = title;
         this.categorys = category;
@@ -21,108 +64,155 @@ public abstract class Content implements Serializable {
         updateAvgRating();
         this.reviewRatingList = new HashMap<>();
     }
-    private void updateAvgRating(){
-        if (getNumberOfRatings()== 0){
+
+    private void updateAvgRating() {
+        if (getNumberOfRatings() == 0) {
             AvgRating = 0;
-        }
-        else{
-            float sum= 0;
-            for (String user : reviewRatingList.keySet()){
+        } else {
+            float sum = 0;
+            for (String user : reviewRatingList.keySet()) {
                 sum += reviewRatingList.get(user).getRating();
             }
             AvgRating = sum / getNumberOfRatings();
         }
     }
-    public void addReview(String username, ReviewRating reviewRating){
+
+    /**
+     * Adds a review-rating to the content and updates the average rating.
+     *
+     * @param username      The username of the reviewer.
+     * @param reviewRating  The ReviewRating object containing the rating and review.
+     */
+    public void addReview(String username, ReviewRating reviewRating) {
         reviewRatingList.put(username, reviewRating);
         updateAvgRating();
     }
 
-    public void deleteReview(String username){
+    /**
+     * Deletes a review-rating from the content, updating the average rating.
+     *
+     * @param username The username of the reviewer whose review is to be deleted.
+     */
+    public void deleteReview(String username) {
         reviewRatingList.remove(username);
         updateAvgRating();
     }
 
-    public String toStringReviewRatignList(){
-        StringBuilder s = new StringBuilder();
-        for (String user : reviewRatingList.keySet()) {
-            s.append(reviewRatingList.get(user).getReviewer() + ":\n   ");
-            s.append("rating: " + String.valueOf(reviewRatingList.get(user).getRating()) + "\n   ");
-            s.append("review: " + reviewRatingList.get(user).getReview());
-        }
-        return s.toString();
-    }
-
-
-    //setter kai getter gia title
+    /**
+     * Gets the title of the content.
+     *
+     * @return The title of the content.
+     */
     public String getTitle() {
         return title;
     }
+
+    /**
+     * Sets the title of the content.
+     *
+     * @param title The new title for the content.
+     */
     public void setTitle(String title) {
         this.title = title;
     }
 
-
-    //setter kai getter gia description
+    /**
+     * Gets the description of the content.
+     *
+     * @return The description of the content.
+     */
     public String getDescription() {
         return description;
     }
+
+    /**
+     * Sets the description of the content.
+     *
+     * @param description The new description for the content.
+     */
     public void setDescription(String description) {
         this.description = description;
     }
 
-
-    // setter kai getter gia isPgrated
+    /**
+     * Gets the PG rating status of the content.
+     *
+     * @return True if the content is PG-rated, false otherwise.
+     */
     public boolean getIsPgRated() {
         return isPgRated;
     }
-    public void setIsPgRated(boolean isPgRated){
+
+    /**
+     * Sets the PG rating status of the content.
+     *
+     * @param isPgRated The new PG rating status for the content.
+     */
+    public void setIsPgRated(boolean isPgRated) {
         this.isPgRated = isPgRated;
     }
 
-
-    //setter kai getter gia category
-    public ArrayList<String> getCategories(){
+    /**
+     * Gets the list of categories associated with the content.
+     *
+     * @return The ArrayList of categories.
+     */
+    public ArrayList<String> getCategories() {
         return categorys;
     }
-    public void setCategories(ArrayList<String> categorys){
-        this.categorys = categorys;
-    }
 
-    //setter kai getter gia stars
-    public ArrayList<String> getStars(){
+    /**
+     * Gets the list of stars or actors associated with the content.
+     *
+     * @return The ArrayList of stars or actors.
+     */
+    public ArrayList<String> getStars() {
         return stars;
     }
-    public void setStars(ArrayList<String> stars){
-        this.stars = stars;
-    }
 
-    //setter-getter for rating
-    public void setAvgRating(Integer rating){
-        this.AvgRating = rating;
-    }
 
-    public float getAvgRating(){
+    /**
+     * Gets the average rating of the content.
+     *
+     * @return The average rating of the content.
+     */
+    public float getAvgRating() {
         return AvgRating;
     }
 
-    public int getNumberOfRatings(){
+    /**
+     * Gets the number of ratings for the content.
+     *
+     * @return The number of ratings given by users.
+     */
+    public int getNumberOfRatings() {
         if (reviewRatingList == null)
             return 0;
-        int count=0;
-        for (String name : reviewRatingList.keySet()){
+        int count = 0;
+        for (String name : reviewRatingList.keySet()) {
             count++;
         }
         return count;
     }
 
-    public HashMap<String, ReviewRating> getReviewRatingList() {return reviewRatingList;}
+    /**
+     * Gets the review rating list associated with the content.
+     *
+     * @return The HashMap containing user reviews and ratings.
+     */
+    public HashMap<String, ReviewRating> getReviewRatingList() {
+        return reviewRatingList;
+    }
 
+    /**
+     * Checks if a review exists for a specific username.
+     *
+     * @param username The username to check for an existing review.
+     * @return The ReviewRating object if the review exists, otherwise null.
+     */
     public ReviewRating reviewExists(String username) {
         if (reviewRatingList.containsKey(username))
             return reviewRatingList.get(username);
         return null;
     }
 }
-
-
