@@ -60,15 +60,18 @@ public class LoginPage extends JDialog {
         String password = new String(passwordField.getPassword());
         Accounts account = Accounts.authentication(data,username,password);
 
-        if(account == null)
-            JOptionPane.showMessageDialog(this, "Account does NOT exist!", "Error", JOptionPane.ERROR_MESSAGE);
-        else if(account instanceof User) { //user account
-            dispose();
-            new UserMenuPage(parent, data, (User) account);
-        }
-        else if (account instanceof Admin) { //Admin account
-            dispose();
-            new AdminMenuPage(parent, data, (Admin) account);
+        if (username.isEmpty() || password.isEmpty())
+            JOptionPane.showMessageDialog(this, "Please fill in all fields", "Error", JOptionPane.ERROR_MESSAGE);
+        else {
+            if (account == null)
+                JOptionPane.showMessageDialog(this, "Account does NOT exist!", "Error", JOptionPane.ERROR_MESSAGE);
+            else if (account instanceof User) { //user account
+                dispose();
+                new UserMenuPage(parent, data, (User) account);
+            } else if (account instanceof Admin) { //Admin account
+                dispose();
+                new AdminMenuPage(parent, data, (Admin) account);
+            }
         }
     }
 

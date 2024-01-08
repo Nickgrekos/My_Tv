@@ -15,8 +15,15 @@ public class Main {
 
 
     public static void main(String[] args) {
-        new AdminMenuPage(new JFrame(),new Data(),new Admin("bob", "lasex"));
-        //new StartPage();
+        Data data;
+
+        data = new Data();
+        data.loadFromFile();
+
+        Admin newAdmin = new Admin("admin1","password1");
+        data.adminAdd(newAdmin);
+        data.saveToFile();
+        new StartPage();
     }
 }
 

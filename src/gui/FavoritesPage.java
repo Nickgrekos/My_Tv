@@ -1,9 +1,6 @@
 package gui;
 
-import api.Accounts;
-import api.Content;
-import api.Data;
-import api.User;
+import api.*;
 
 import javax.swing.*;
 import javax.swing.table.AbstractTableModel;
@@ -24,6 +21,7 @@ public class FavoritesPage extends  JDialog {
         this.data = data;
         this.account = account;
         this.favorites = account.getFavorites();
+        this.dialog = this;
         buildUI(parent, account, favorites);
         pack();
         setVisible(true);
@@ -43,7 +41,10 @@ public class FavoritesPage extends  JDialog {
                 Content result = favorites.get(row);
                 switch (col) {
                     case 0: return result.getTitle();
-                    case 1: return result.getClass().getName();
+                    case 1: if (result instanceof Movies)
+                        return "Movie";
+                    else if (result instanceof Series)
+                        return "Series";
                     default: return null;
                 }
             }
@@ -62,8 +63,8 @@ public class FavoritesPage extends  JDialog {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int row = table.getSelectedRow();
-                //if (row != -1)
-                //new ShowcaseMovieToUser(parent,data,account, favorites.get(row) ); // Moving to the display page
+                if (row != -1)
+                    new ShowcasePage(parent,data,account, favorites.get(row)); // Moving to the display page
             }
         });
         panel.add(viewButton);

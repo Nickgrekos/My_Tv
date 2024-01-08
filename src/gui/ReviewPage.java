@@ -20,13 +20,13 @@ public class ReviewPage extends JDialog {
     private Content selectedContent;
     private  ReviewRating reviewRating;
 
-    public ReviewPage(JFrame parent, Data data, User account, Content selectedContent, ReviewRating reviewRating) {
+    public ReviewPage(JFrame parent, Data data, User account, Content selectedContent) {
         super(parent, selectedContent.getTitle(), true);
         setLocation(parent.getX() + 100, parent.getY() + 100);
         this.data = data;
         this.account = account;
         this.selectedContent = selectedContent;
-        this.reviewRating = reviewRating;
+        this.reviewRating = selectedContent.reviewExists(account.getUsername());
         buildUI(parent);
         pack();
         setVisible(true);

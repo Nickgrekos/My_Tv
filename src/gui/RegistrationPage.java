@@ -69,7 +69,7 @@ public class RegistrationPage extends JDialog {
         char[] passwordChars = passwordField.getPassword();
         String password = new String(passwordChars);
 
-        if (username.isEmpty() || password.isEmpty())
+        if (username.isEmpty() || password.isEmpty()|| firstName.isEmpty() || lastName.isEmpty())
             JOptionPane.showMessageDialog(this, "Please fill in all fields", "Error", JOptionPane.ERROR_MESSAGE);
         else if (username.contains("admin"))
             JOptionPane.showMessageDialog(this, "Sign Up is not available for Adminstrators", "Error", JOptionPane.ERROR_MESSAGE);

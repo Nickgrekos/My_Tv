@@ -29,9 +29,7 @@ public class ResultPage {
 
 
     final private void buildUI(JFrame parent) {
-        boolean isUserAccount = (account instanceof User); // check if it's a User account
 
-        // Adding "Add to Favorites" and "Remove from Favorites" buttons only for User accounts
         String[] columnNames = new String[]{"Title", "Content Type"};
 
         JTable table = new JTable(new AbstractTableModel() {
@@ -45,16 +43,6 @@ public class ResultPage {
 
             public int getColumnCount() {
                 return columnNames.length;
-            }
-
-            public Class<?> getColumnClass(int columnIndex) {
-                if (isUserAccount && columnIndex == 2)
-                    return JPanel.class; // Using JPanel for buttons
-                return Object.class;
-            }
-
-            public boolean isCellEditable(int row, int col) {
-                return isUserAccount && col == 2;
             }
 
             public Object getValueAt(int row, int col) {
@@ -84,38 +72,37 @@ public class ResultPage {
 
         JPanel panelButton = new JPanel();
 
-        JButton addFavButton = new JButton("Add to Favorites");
-        addFavButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                int row = table.getSelectedRow();
-                ((User) account).addFavorite(results.get(row));
+        if (account instanceof User) {
+            JButton addFavButton = new JButton("Add to Favorites");
+            addFavButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    int row = table.getSelectedRow();
+                    ((User) account).addFavorite(results.get(row));
 
-            }
-        });
-        panelButton.add(addFavButton);
+                }
+            });
+            panelButton.add(addFavButton);
 
-        JButton removeFavButton = new JButton("Remove from Favorites");
-        removeFavButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                int row = table.getSelectedRow();
-                ((User) account).removeFavorite(results.get(row));
-            }
-        });
-        panelButton.add(removeFavButton);
+            JButton removeFavButton = new JButton("Remove from Favorites");
+            removeFavButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    int row = table.getSelectedRow();
+                    ((User) account).removeFavorite(results.get(row));
+                }
+            });
+            panelButton.add(removeFavButton);
+        }
 
         viewButton = new JButton("View");
         viewButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 int row = table.getSelectedRow();
-                /*
                 if (row != -1) {
-                    new ShowcaseMovieToUser(parent,data,account, results.get(row) );
+                    new ShowcasePage(parent,data,account, results.get(row));
                 }
-
-                 */
             }
         });
         panelButton.add(viewButton);

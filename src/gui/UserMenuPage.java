@@ -1,10 +1,7 @@
 package gui;
 
-
-
 import api.Data;
 import api.User;
-
 
 import javax.swing.*;
 import java.awt.*;

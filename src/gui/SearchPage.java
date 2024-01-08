@@ -105,14 +105,6 @@ public class SearchPage extends JDialog {
         String protagonist = protagonistField.getText();
         float minRating = ((Number) ratingSpinner.getValue()).floatValue();
 
-        System.out.println("Title: " + title.isEmpty());
-        System.out.println("Is Movie: " + isMovie);
-        System.out.println("Is Series: " + isSeries);
-        System.out.println("Adult Content: " + (yesAdult ? "Yes" : "No"));
-        System.out.println("Category: " + category);
-        System.out.println("Protagonist: " + protagonist.isEmpty());
-        System.out.println("Minimum Rating: " + minRating);
-
         ArrayList<Content> result = account.search(data,title,isMovie,isSeries,yesAdult,noAdult,category,protagonist,minRating);
 
         if (result.isEmpty()) // no results
