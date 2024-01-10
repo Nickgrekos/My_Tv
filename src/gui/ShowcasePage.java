@@ -47,7 +47,7 @@ public class ShowcasePage extends JDialog {
 
         JLabel kidsSuitabilityLabel = new JLabel("Kids Suitability:");
         kidsSuitabilityBox = new JCheckBox();
-        kidsSuitabilityBox.setSelected(!selectedContent.getIsPgRated());
+        kidsSuitabilityBox.setSelected(selectedContent.getIsPgRated());
         kidsSuitabilityBox.setEnabled(false);
         mainpanel.add(kidsSuitabilityLabel);
         mainpanel.add(kidsSuitabilityBox);

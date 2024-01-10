@@ -13,7 +13,6 @@ public abstract class Content implements Serializable {
      * The title of the content.
      */
     private String title;
-
     /**
      * The description of the content.
      */
@@ -169,8 +168,6 @@ public abstract class Content implements Serializable {
     public ArrayList<String> getStars() {
         return stars;
     }
-
-
     /**
      * Gets the average rating of the content.
      *

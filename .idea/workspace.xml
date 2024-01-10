@@ -4,13 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="commit no.(?)">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mandalorean.series.txt" beforeDir="false" />
+    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="final">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/Main.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyTV/api/Content.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Admin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Admin.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/api/Content.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Content.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/AddMoviePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/AddMoviePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/AddSeriesPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/AddSeriesPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Season.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Season.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/Series.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/Series.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/gui/ShowcasePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/ShowcasePage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -228,7 +230,15 @@
       <option name="project" value="LOCAL" />
       <updated>1704740944542</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="final">
+      <option name="closed" value="true" />
+      <created>1704751081422</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1704751081422</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -268,6 +278,7 @@
     <MESSAGE value="commit lost count" />
     <MESSAGE value="commit lost count #2" />
     <MESSAGE value="commit no.(?)" />
-    <option name="LAST_COMMIT_MESSAGE" value="commit no.(?)" />
+    <MESSAGE value="final" />
+    <option name="LAST_COMMIT_MESSAGE" value="final" />
   </component>
 </project>

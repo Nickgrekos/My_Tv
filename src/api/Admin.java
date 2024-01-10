@@ -8,13 +8,9 @@ public class Admin extends Accounts{
     public void addSeries(Data data, Series aSeries){
         data.seriesAdd(aSeries);
     }
-
-    //pithanon na xreiastei na petaei exeption otan den briskei thn tainia
     public void deleteMovie(Data data, String movieTitle){
         data.deleteMovie(movieTitle);
     }
-
-    //pithanon na xreiastei na petaei exeption otan den briskei thn seira
     public void deleteSereries(Data data, String seriesTitle){
         data.deleteSeries(seriesTitle);
     }
@@ -47,7 +43,6 @@ public class Admin extends Accounts{
     }
 
      */
-
     public Admin(String username, String password) {
         super(username, password);
     }

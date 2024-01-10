@@ -35,11 +35,7 @@ public class Season {
         this.seasonNumber = seasonNumber;
         this.releaseYear = releaseYear;
     }
-    public Season(){
-        seasonNumber = 0;
-        releaseYear = 0;
-        episodes = new ArrayList<Episode>();
-    }
+
 
     @Override
     public String toString() {
