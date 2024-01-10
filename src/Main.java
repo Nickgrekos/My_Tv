@@ -106,6 +106,24 @@ public class Main {
             Movies movie5 = new Movies("Star Wars: Episode IV - A New Hope", m5Description, true, m5Category, m5Stars, 1977, 121);
             data.movieAdd(movie5);
 
+            newUser1.addFavorite(movie1);
+            newUser2.addFavorite(movie5);
+
+            newUser1.reviewRatingAdd(data,"Avengers: Infinity War", new ReviewRating("best superhero movie",4.5f,"user1"));
+            newUser2.reviewRatingAdd(data,"Avengers: Infinity War", new ReviewRating("good plot",4f,"user2"));
+
+            newUser1.reviewRatingAdd(data,"Interstellar", new ReviewRating("blew my mind",4f,"user1"));
+            newUser2.reviewRatingAdd(data,"Interstellar", new ReviewRating("still crying",3f,"user2"));
+
+            newUser1.reviewRatingAdd(data,"Toy Story 2", new ReviewRating("cool movie",4f,"user1"));
+            newUser2.reviewRatingAdd(data,"Toy Story 2", new ReviewRating("good animation",3.8f,"user2"));
+
+            newUser1.reviewRatingAdd(data,"Se7en", new ReviewRating("verry scarry",4.5f,"user1"));
+            newUser2.reviewRatingAdd(data,"Se7en", new ReviewRating("thrilling",3.2f,"user2"));
+
+            newUser1.reviewRatingAdd(data,"Star Wars: Episode IV - A New Hope", new ReviewRating("my favorite star wars movie",4.8f,"user1"));
+            newUser2.reviewRatingAdd(data,"Star Wars: Episode IV - A New Hope", new ReviewRating("thrilling",4.1f,"user2"));
+
             data.saveToFile();
         }
 
