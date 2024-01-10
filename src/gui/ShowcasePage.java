@@ -134,7 +134,7 @@ public class ShowcasePage extends JDialog {
 
         JLabel avRat = new JLabel("Average Rating:");
         JTextField avRatField = new JTextField(20);
-        revNumField.setText(String.valueOf(selectedContent.getAvgRating()));
+        avRatField.setText(String.valueOf(selectedContent.getAvgRating()));
         avRatField.setEditable(false);
         mainpanel.add(avRat);
         mainpanel.add(avRatField);
