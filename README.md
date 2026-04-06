@@ -4,7 +4,7 @@
 ℹ Work in groups (two students)  
 ℹ Please insert here your names and IDs (AEM)  
 
-Team Member A: <Nikiforos> <Grekos> <4503> 
-Team Member B: <Maria> <Mouratidou> <4428> 
+Team Member A: <Nikiforos> <Grekos> 
+Team Member B: <Maria> <Mouratidou> 
 
 ⚠ Please keep the submission deadline
