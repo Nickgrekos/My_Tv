@@ -45,5 +45,3 @@ Authors
 
 License
 - This project is provided for educational use. Check with your instructor for licensing requirements before reuse.
-
-If you want, I can also add a short CONTRIBUTING or DEVELOPMENT guide, or create a small run script for the project — tell me which you'd prefer next.
